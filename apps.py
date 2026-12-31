@@ -19,14 +19,11 @@ def go_to_page(page_name):
 # --- 3. CORAL & SLATE CUSTOM CSS THEME ---
 st.markdown("""
 <style>
-    /* Warm Cream Background */
     .stApp {
         background-color: #FAF8F5;
         color: #1E242B;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
-
-    /* Dark Slate Sidebar */
     [data-testid="stSidebar"] {
         background-color: #2B303A;
         color: #F4F5F7;
@@ -39,8 +36,6 @@ st.markdown("""
     [data-testid="stSidebar"] span {
         color: #F4F5F7 !important;
     }
-
-    /* Sidebar Navigation Buttons */
     [data-testid="stSidebar"] .stButton > button {
         background-color: #383F4C;
         color: #F4F5F7 !important;
@@ -58,8 +53,6 @@ st.markdown("""
         border-color: #FF6B5B;
         color: #FFFFFF !important;
     }
-
-    /* Eyebrow Coral Label ("MACHINE LEARNING") */
     .eyebrow-label {
         color: #FF6B5B;
         font-size: 0.78rem;
@@ -68,8 +61,6 @@ st.markdown("""
         text-transform: uppercase;
         margin-bottom: 0.25rem;
     }
-
-    /* Main Titles */
     .main-title {
         color: #1E242B;
         font-size: 2.1rem;
@@ -82,8 +73,6 @@ st.markdown("""
         font-size: 0.98rem;
         margin-bottom: 1.75rem;
     }
-
-    /* White Cards */
     .theme-card {
         background-color: #FFFFFF;
         padding: 1.65rem;
@@ -92,8 +81,6 @@ st.markdown("""
         box-shadow: 0 4px 18px rgba(43, 48, 58, 0.04);
         margin-bottom: 1.25rem;
     }
-
-    /* White Form Container (Prediction Page) */
     [data-testid="stForm"] {
         background-color: #FFFFFF;
         padding: 2rem 2.25rem;
@@ -101,8 +88,6 @@ st.markdown("""
         border: 1px solid #EFECE6;
         box-shadow: 0 4px 20px rgba(43, 48, 58, 0.04);
     }
-
-    /* Soft Orange Highlight Banner */
     .highlight-banner {
         background-color: #FFF1E6;
         border-left: 5px solid #FF9F68;
@@ -111,8 +96,6 @@ st.markdown("""
         color: #2B303A;
         margin-bottom: 1.5rem;
     }
-
-    /* Soft Orange Pill Badge */
     .highlight-badge {
         background-color: #FF9F68;
         color: #FFFFFF;
@@ -123,8 +106,6 @@ st.markdown("""
         display: inline-block;
         margin-bottom: 0.5rem;
     }
-
-    /* Section Headers Inside Form */
     .section-title {
         color: #1E242B;
         font-size: 1.08rem;
@@ -136,15 +117,11 @@ st.markdown("""
         font-size: 0.86rem;
         margin-bottom: 1.1rem;
     }
-
-    /* Input Labels */
     .stSelectbox label, .stNumberInput label {
         color: #334155 !important;
         font-weight: 600 !important;
         font-size: 0.85rem !important;
     }
-
-    /* Primary Coral Buttons */
     .stButton > button,
     [data-testid="stFormSubmitButton"] > button {
         background-color: #FF6B5B;
@@ -163,8 +140,6 @@ st.markdown("""
         background-color: #E85A4A;
         transform: translateY(-1px);
     }
-
-    /* Soft Orange Highlight Result Box */
     .result-card {
         background-color: #FFF1E6;
         border-left: 5px solid #FF9F68;
@@ -176,24 +151,20 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# --- 4. SIDEBAR NAVIGATION (DARK SLATE) ---
+# --- 4. SIDEBAR NAVIGATION ---
 with st.sidebar:
     st.markdown("## 📊 Attrition AI")
     st.markdown("HR Retention Analytics")
     st.markdown("---")
-
     if st.button("🏠  Home"):
         go_to_page("Home")
     if st.button("🎯  Prediction"):
         go_to_page("Prediction")
-
     st.markdown("---")
     st.markdown(f"**Active Page:** `{st.session_state.page}`")
     st.caption("Coral & Slate Theme • ML Workspace")
 
-# ==========================================
-# PAGE 1: HOME PAGE
-# ==========================================
+# --- 5. PAGE 1: HOME ---
 if st.session_state.page == "Home":
     st.markdown('<div class="eyebrow-label">HR ANALYTICS & MACHINE LEARNING</div>', unsafe_allow_html=True)
     st.markdown('<h1 class="main-title">Employee Attrition Prediction</h1>', unsafe_allow_html=True)
@@ -214,7 +185,6 @@ if st.session_state.page == "Home":
             <p style="color: #64748B; font-size: 0.9rem; margin: 0;">Combines personal background and employment history metrics.</p>
         </div>
         """, unsafe_allow_html=True)
-
     with c2:
         st.markdown("""
         <div class="theme-card">
@@ -223,7 +193,6 @@ if st.session_state.page == "Home":
             <p style="color: #64748B; font-size: 0.9rem; margin: 0;">Generates immediate attrition probability and retention insights.</p>
         </div>
         """, unsafe_allow_html=True)
-
     with c3:
         st.markdown("""
         <div class="theme-card">
@@ -248,102 +217,58 @@ if st.session_state.page == "Home":
             go_to_page("Prediction")
             st.rerun()
 
-# ==========================================
-# PAGE 2: PREDICTION PAGE
-# ==========================================
+# --- 6. PAGE 2: PREDICTION ---
 elif st.session_state.page == "Prediction":
     st.markdown('<div class="eyebrow-label">MACHINE LEARNING</div>', unsafe_allow_html=True)
     st.markdown('<h1 class="main-title">Employee Attrition Prediction</h1>', unsafe_allow_html=True)
     st.markdown('<p class="main-subtitle">Enter employee details to predict the possibility of attrition.</p>', unsafe_allow_html=True)
 
     with st.form("attrition_form"):
-        # Section 1: Personal Information
         st.markdown('<div class="section-title">Personal Information</div>', unsafe_allow_html=True)
         st.markdown('<div class="section-desc">Provide basic employee details.</div>', unsafe_allow_html=True)
 
         col1, col2 = st.columns(2)
         with col1:
-            education = st.selectbox(
-                "Education",
-                ["Select education", "Bachelors", "Masters", "PHD"],
-                index=0
-            )
-            gender = st.selectbox(
-                "Gender",
-                ["Select gender", "Male", "Female"],
-                index=0
-            )
-
+            education = st.selectbox("Education", ["Select education", "Bachelors", "Masters", "PHD"], index=0)
+            gender = st.selectbox("Gender", ["Select gender", "Male", "Female"], index=0)
         with col2:
-            age = st.number_input(
-                "Age",
-                min_value=18,
-                max_value=65,
-                value=None,
-                placeholder="Enter age"
-            )
-            city = st.selectbox(
-                "City",
-                ["Select city", "Bangalore", "Pune", "New Delhi"],
-                index=0
-            )
+            age = st.number_input("Age", min_value=18, max_value=65, value=None, placeholder="Enter age")
+            city = st.selectbox("City", ["Select city", "Bangalore", "Pune", "New Delhi"], index=0)
 
         st.markdown("<hr style='border: none; border-top: 1px solid #F1F5F9; margin: 1.5rem 0;'>", unsafe_allow_html=True)
 
-        # Section 2: Employment Information
         st.markdown('<div class="section-title">Employment Information</div>', unsafe_allow_html=True)
         st.markdown('<div class="section-desc">Provide the employee\'s work-related details.</div>', unsafe_allow_html=True)
 
         col3, col4 = st.columns(2)
         with col3:
-            joining_year = st.number_input(
-                "Joining Year",
-                min_value=2000,
-                max_value=2026,
-                value=None,
-                step=1,
-                placeholder="Example: 2018"
-                placeholder="Example: 2018"
-)
-experience = st.number_input(
-"Experience in Current Domain",
-min_value=0,
-max_value=40,
-value=None,
-step=1,
-placeholder="Years of experience"
-)
-with col4:
-payment_tier = st.selectbox(
-"Payment Tier",
-["Select payment tier", "Tier 1 (Highest)", "Tier 2 (Mid)", "Tier 3 (Entry)"],
-index=0
-)
-ever_benched = st.selectbox(
-"Ever Benched?",
-["Select an option", "No", "Yes"],
-index=0
-)
-st.markdown("", unsafe_allow_html=True)
-# Bottom Right Action Buttons
-spacer, cancel_col, submit_col = st.columns([2.4, 1, 1.3])
-with cancel_col:
-cancel_clicked = st.form_submit_button("Cancel")
-with submit_col:
-predict_clicked = st.form_submit_button("Predict Attrition →")
-if cancel_clicked:
-go_to_page("Home")
-st.rerun()
-if predict_clicked:
-if (
-education == "Select education"
-or gender == "Select gender"
-or city == "Select city"
-or payment_tier == "Select payment tier"
-or ever_benched == "Select an option"
-or age is None
-or joining_year is None
-or experience is None
+            joining_year = st.number_input("Joining Year", min_value=2000, max_value=2026, value=None, step=1, placeholder="Example: 2018")
+            experience = st.number_input("Experience in Current Domain", min_value=0, max_value=40, value=None, step=1, placeholder="Years of experience")
+        with col4:
+            payment_tier = st.selectbox("Payment Tier", ["Select payment tier", "Tier 1 (Highest)", "Tier 2 (Mid)", "Tier 3 (Entry)"], index=0)
+            ever_benched = st.selectbox("Ever Benched?", ["Select an option", "No", "Yes"], index=0)
+
+        st.write("")
+        spacer, cancel_col, submit_col = st.columns([2.4, 1, 1.3])
+        with cancel_col:
+            cancel_clicked = st.form_submit_button("Cancel")
+        with submit_col:
+            predict_clicked = st.form_submit_button("Predict Attrition →")
+
+    if cancel_clicked:
+        go_to_page("Home")
+        st.rerun()
+
+    if predict_clicked:
+        if (
+            education == "Select education"
+            or gender == "Select gender"
+            or city == "Select city"
+            or payment_tier == "Select payment tier"
+            or ever_benched == "Select an option"
+            or age is None
+            or joining_year is None
+            or experience is None
 ):
 st.warning("Please complete all Personal and Employment Information fields before predicting.")
 else:
@@ -359,11 +284,7 @@ risk_score += 0.08
 if city == "Pune":
 risk_score += 0.10
 probability = min(round(risk_score * 100, 1), 95.0)
-prediction_label = (
-"High Attrition Risk (Likely to Leave)"
-if probability >= 50
-else "Low Attrition Risk (Likely to Stay)"
-)
+prediction_label = "High Attrition Risk (Likely to Leave)" if probability >= 50 else "Low Attrition Risk (Likely to Stay)"
 st.markdown(f"""
 
 Prediction Result
@@ -371,3 +292,5 @@ Prediction Result
 Estimated Attrition Probability: {probability}%
 
 """, unsafe_allow_html=True)
+
+                
