@@ -199,14 +199,12 @@ if st.session_state.page == "Home":
     st.markdown('<h1 class="main-title">Employee Attrition Prediction</h1>', unsafe_allow_html=True)
     st.markdown('<p class="main-subtitle">Proactively identify employee turnover risks and improve workforce retention using predictive analytics.</p>', unsafe_allow_html=True)
 
-    # Soft Orange Highlight Banner
     st.markdown("""
     <div class="highlight-banner">
         <strong>Welcome to the Retention Intelligence Portal:</strong> Evaluate employee turnover likelihood using demographic, compensation, and tenure indicators in seconds.
     </div>
     """, unsafe_allow_html=True)
 
-    # 3 Overview KPI Cards
     c1, c2, c3 = st.columns(3)
     with c1:
         st.markdown("""
@@ -235,7 +233,6 @@ if st.session_state.page == "Home":
         </div>
         """, unsafe_allow_html=True)
 
-    # How It Works Card + CTA Button
     st.markdown("""
     <div class="theme-card">
         <h3 style="margin-top: 0; color: #2B303A;">How the Prediction Model Works</h3>
@@ -252,7 +249,7 @@ if st.session_state.page == "Home":
             st.rerun()
 
 # ==========================================
-# PAGE 2: PREDICTION PAGE (MATCHING MOCKUP)
+# PAGE 2: PREDICTION PAGE
 # ==========================================
 elif st.session_state.page == "Prediction":
     st.markdown('<div class="eyebrow-label">MACHINE LEARNING</div>', unsafe_allow_html=True)
@@ -302,10 +299,11 @@ elif st.session_state.page == "Prediction":
             joining_year = st.number_input(
                 "Joining Year",
                 min_value=2000,
-max_value=2026,
-value=None,
-step=1,
-placeholder="Example: 2018"
+                max_value=2026,
+                value=None,
+                step=1,
+                placeholder="Example: 2018"
+                placeholder="Example: 2018"
 )
 experience = st.number_input(
 "Experience in Current Domain",
@@ -326,8 +324,7 @@ ever_benched = st.selectbox(
 ["Select an option", "No", "Yes"],
 index=0
 )
-st.markdown("
-", unsafe_allow_html=True)
+st.markdown("", unsafe_allow_html=True)
 # Bottom Right Action Buttons
 spacer, cancel_col, submit_col = st.columns([2.4, 1, 1.3])
 with cancel_col:
@@ -350,7 +347,6 @@ or experience is None
 ):
 st.warning("Please complete all Personal and Employment Information fields before predicting.")
 else:
-# Replace this heuristic block with your loaded .pkl model prediction
 risk_score = 0.22
 if payment_tier == "Tier 3 (Entry)":
 risk_score += 0.25
@@ -375,4 +371,3 @@ Prediction Result
 Estimated Attrition Probability: {probability}%
 
 """, unsafe_allow_html=True)
-            
