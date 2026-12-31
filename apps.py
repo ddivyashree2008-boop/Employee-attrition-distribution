@@ -7,7 +7,7 @@ st.set_page_config(
     page_title="Employee Attrition Prediction",
     page_icon="📊",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="collapsed"
 )
 
 # --- 2. SESSION STATE FOR NAVIGATION ---
@@ -22,43 +22,20 @@ def go_to_page(page_name):
 # --- 3. CORAL & SLATE CUSTOM CSS THEME ---
 st.markdown("""
 <style>
+
     .stApp {
         background-color: #FAF8F5;
         color: #1E242B;
         font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
+    /* Completely hide sidebar */
     [data-testid="stSidebar"] {
-        background-color: #2B303A;
-        color: #F4F5F7;
+        display: none;
     }
 
-    [data-testid="stSidebar"] h1,
-    [data-testid="stSidebar"] h2,
-    [data-testid="stSidebar"] h3,
-    [data-testid="stSidebar"] p,
-    [data-testid="stSidebar"] label,
-    [data-testid="stSidebar"] span {
-        color: #F4F5F7 !important;
-    }
-
-    [data-testid="stSidebar"] .stButton > button {
-        background-color: #383F4C;
-        color: #F4F5F7 !important;
-        border: 1px solid #4B5465;
-        border-radius: 8px;
-        text-align: left;
-        padding: 0.65rem 1rem;
-        font-weight: 600;
-        width: 100%;
-        margin-bottom: 0.4rem;
-        box-shadow: none;
-    }
-
-    [data-testid="stSidebar"] .stButton > button:hover {
-        background-color: #FF6B5B;
-        border-color: #FF6B5B;
-        color: #FFFFFF !important;
+    [data-testid="collapsedControl"] {
+        display: none;
     }
 
     .eyebrow-label {
@@ -169,28 +146,12 @@ st.markdown("""
         margin-top: 1.25rem;
         color: #1E242B;
     }
+
 </style>
 """, unsafe_allow_html=True)
 
 
-# --- 4. SIDEBAR NAVIGATION ---
-with st.sidebar:
-    st.markdown("## 📊 Attrition AI")
-    st.markdown("HR Retention Analytics")
-    st.markdown("---")
-
-    if st.button("🏠  Home"):
-        go_to_page("Home")
-
-    if st.button("🎯  Prediction"):
-        go_to_page("Prediction")
-
-    st.markdown("---")
-    st.markdown(f"**Active Page:** `{st.session_state.page}`")
-    st.caption("Coral & Slate Theme • ML Workspace")
-
-
-# --- 5. PAGE 1: HOME ---
+# --- 4. PAGE 1: HOME ---
 if st.session_state.page == "Home":
 
     st.markdown(
@@ -222,7 +183,9 @@ if st.session_state.page == "Home":
         st.markdown("""
         <div class="theme-card">
             <span class="highlight-badge">Input Features</span>
-            <h3 style="margin: 0.3rem 0; color: #2B303A;">8 Core Attributes</h3>
+            <h3 style="margin: 0.3rem 0; color: #2B303A;">
+                8 Core Attributes
+            </h3>
             <p style="color: #64748B; font-size: 0.9rem; margin: 0;">
                 Combines personal background and employment history metrics.
             </p>
@@ -233,7 +196,9 @@ if st.session_state.page == "Home":
         st.markdown("""
         <div class="theme-card">
             <span class="highlight-badge">Instant Scoring</span>
-            <h3 style="margin: 0.3rem 0; color: #2B303A;">Real-Time Risk</h3>
+            <h3 style="margin: 0.3rem 0; color: #2B303A;">
+                Real-Time Risk
+            </h3>
             <p style="color: #64748B; font-size: 0.9rem; margin: 0;">
                 Generates immediate attrition probability and retention insights.
             </p>
@@ -244,7 +209,9 @@ if st.session_state.page == "Home":
         st.markdown("""
         <div class="theme-card">
             <span class="highlight-badge">Decision Support</span>
-            <h3 style="margin: 0.3rem 0; color: #2B303A;">Actionable HR</h3>
+            <h3 style="margin: 0.3rem 0; color: #2B303A;">
+                Actionable HR
+            </h3>
             <p style="color: #64748B; font-size: 0.9rem; margin: 0;">
                 Helps HR teams prioritize check-ins and compensation reviews.
             </p>
@@ -273,8 +240,13 @@ if st.session_state.page == "Home":
             st.rerun()
 
 
-# --- 6. PAGE 2: PREDICTION ---
+# --- 5. PAGE 2: PREDICTION ---
 elif st.session_state.page == "Prediction":
+
+    # Back to Home button
+    if st.button("← Back to Home"):
+        go_to_page("Home")
+        st.rerun()
 
     st.markdown(
         '<div class="eyebrow-label">MACHINE LEARNING</div>',
@@ -306,19 +278,19 @@ elif st.session_state.page == "Prediction":
         col1, col2 = st.columns(2)
 
         with col1:
+
             education = st.selectbox(
                 "Education",
-                ["Select education", "Bachelors", "Masters", "PHD"],
-                index=0
+                ["Select education", "Bachelors", "Masters", "PHD"]
             )
 
             gender = st.selectbox(
                 "Gender",
-                ["Select gender", "Male", "Female"],
-                index=0
+                ["Select gender", "Male", "Female"]
             )
 
         with col2:
+
             age = st.number_input(
                 "Age",
                 min_value=18,
@@ -329,8 +301,7 @@ elif st.session_state.page == "Prediction":
 
             city = st.selectbox(
                 "City",
-                ["Select city", "Bangalore", "Pune", "New Delhi"],
-                index=0
+                ["Select city", "Bangalore", "Pune", "New Delhi"]
             )
 
         st.markdown(
@@ -351,6 +322,7 @@ elif st.session_state.page == "Prediction":
         col3, col4 = st.columns(2)
 
         with col3:
+
             joining_year = st.number_input(
                 "Joining Year",
                 min_value=2000,
@@ -370,6 +342,7 @@ elif st.session_state.page == "Prediction":
             )
 
         with col4:
+
             payment_tier = st.selectbox(
                 "Payment Tier",
                 [
@@ -377,14 +350,12 @@ elif st.session_state.page == "Prediction":
                     "Tier 1 (Highest)",
                     "Tier 2 (Mid)",
                     "Tier 3 (Entry)"
-                ],
-                index=0
+                ]
             )
 
             ever_benched = st.selectbox(
                 "Ever Benched?",
-                ["Select an option", "No", "Yes"],
-                index=0
+                ["Select an option", "No", "Yes"]
             )
 
         st.write("")
@@ -395,12 +366,16 @@ elif st.session_state.page == "Prediction":
             cancel_clicked = st.form_submit_button("Cancel")
 
         with submit_col:
-            predict_clicked = st.form_submit_button("Predict Attrition →")
+            predict_clicked = st.form_submit_button(
+                "Predict Attrition →"
+            )
 
+    # Cancel button
     if cancel_clicked:
         go_to_page("Home")
         st.rerun()
 
+    # Prediction
     if predict_clicked:
 
         if (
@@ -413,11 +388,13 @@ elif st.session_state.page == "Prediction":
             or joining_year is None
             or experience is None
         ):
+
             st.warning(
                 "Please complete all Personal and Employment Information fields before predicting."
             )
 
         else:
+
             risk_score = 0.22
 
             if payment_tier == "Tier 3 (Entry)":
@@ -435,7 +412,10 @@ elif st.session_state.page == "Prediction":
             if city == "Pune":
                 risk_score += 0.10
 
-            probability = min(round(risk_score * 100, 1), 95.0)
+            probability = min(
+                round(risk_score * 100, 1),
+                95.0
+            )
 
             prediction_label = (
                 "High Attrition Risk (Likely to Leave)"
@@ -447,6 +427,9 @@ elif st.session_state.page == "Prediction":
             <div class="result-card">
                 <h3>Prediction Result</h3>
                 <h2>{prediction_label}</h2>
-                <p>Estimated Attrition Probability: <strong>{probability}%</strong></p>
+                <p>
+                    Estimated Attrition Probability:
+                    <strong>{probability}%</strong>
+                </p>
             </div>
             """, unsafe_allow_html=True)
