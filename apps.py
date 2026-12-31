@@ -269,28 +269,28 @@ elif st.session_state.page == "Prediction":
             or age is None
             or joining_year is None
             or experience is None
-):
-st.warning("Please complete all Personal and Employment Information fields before predicting.")
-else:
-risk_score = 0.22
-if payment_tier == "Tier 3 (Entry)":
-risk_score += 0.25
-if ever_benched == "Yes":
-risk_score += 0.22
-if joining_year >= 2018:
-risk_score += 0.16
-if gender == "Female":
-risk_score += 0.08
-if city == "Pune":
-risk_score += 0.10
-probability = min(round(risk_score * 100, 1), 95.0)
-prediction_label = "High Attrition Risk (Likely to Leave)" if probability >= 50 else "Low Attrition Risk (Likely to Stay)"
-st.markdown(f"""
+        ):
+    st.warning("Please complete all Personal and Employment Information fields before predicting.")
+    else:
+        risk_score = 0.22
+    if payment_tier == "Tier 3 (Entry)":
+        risk_score += 0.25
+    if ever_benched == "Yes":
+        risk_score += 0.22
+    if joining_year >= 2018:
+        risk_score += 0.16
+    if gender == "Female":
+        risk_score += 0.08
+    if city == "Pune":
+        risk_score += 0.10
+    probability = min(round(risk_score * 100, 1), 95.0)
+    prediction_label = "High Attrition Risk (Likely to Leave)" if probability >= 50 else "Low Attrition Risk (Likely to Stay)"
+    st.markdown(f"""
 
-Prediction Result
-{prediction_label}
-Estimated Attrition Probability: {probability}%
+    Prediction Result
+    {prediction_label}
+    Estimated Attrition Probability: {probability}%
 
-""", unsafe_allow_html=True)
+    """, unsafe_allow_html=True)
 
                 
